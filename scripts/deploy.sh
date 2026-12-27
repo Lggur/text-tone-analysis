@@ -21,6 +21,9 @@ if [[ "$mode" == full ]]; then
 fi
 minikube image load target/tone.tar --overwrite=true
 kubectl apply -f k8s/app.yaml
+if [[ "$mode" == compact ]]; then
+  kubectl patch hpa tone --type=merge --patch-file profiles/compact-hpa.yaml
+fi
 kubectl rollout status deployment/tone --timeout=5m
 kubectl get pods,svc,ingress,hpa
 if [[ "$mode" == compact ]]; then

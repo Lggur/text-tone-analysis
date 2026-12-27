@@ -1,0 +1,5 @@
+spec:
+  maxReplicas: 5
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 45
