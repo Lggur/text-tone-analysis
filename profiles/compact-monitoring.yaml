@@ -1,0 +1,21 @@
+defaultRules:
+  create: false
+kubernetesServiceMonitors:
+  enabled: false
+nodeExporter:
+  enabled: false
+kubeStateMetrics:
+  enabled: false
+grafana:
+  defaultDashboardsEnabled: false
+  testFramework:
+    enabled: false
+prometheus:
+  prometheusSpec:
+    retention: 1h
+    walCompression: true
+    resources:
+      requests:
+        memory: 100Mi
+      limits:
+        memory: 256Mi
